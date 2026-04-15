@@ -1,0 +1,28 @@
+<app-breadcrumbs title="Reviews" [breadcrumbItems]="breadCrumbItems"></app-breadcrumbs>
+<div class="row"><div class="col-12"><div class="card shadow-sm border-0">
+  <div class="card-header border-0 d-flex flex-wrap gap-2">
+    <div class="search-box" style="min-width:220px;"><input type="text" class="form-control search" [(ngModel)]="searchTerm" placeholder="Annonce, auteur..."><i class="ri-search-line search-icon"></i></div>
+    <select class="form-select" style="width:180px;" [(ngModel)]="statusFilter"><option value="all">Tous</option><option value="approuvé">Approuvé</option><option value="en attente">En attente</option><option value="signalé">Signalé</option></select>
+  </div>
+  <div class="card-body pt-0"><div class="table-responsive">
+    <table class="table table-hover table-centered align-middle mb-0">
+      <thead class="bg-light text-muted"><tr><th>#</th><th>Annonce</th><th>Auteur</th><th class="text-center">Note</th><th>Commentaire</th><th>Date</th><th class="text-center">Statut</th><th class="text-end">Actions</th></tr></thead>
+      <tbody>
+        @for (r of filtered; track r.id) {
+        <tr>
+          <td class="text-muted fw-semibold">{{r.id}}</td>
+          <td class="fw-medium">{{r.annonce}}</td>
+          <td class="text-muted">{{r.auteur}}</td>
+          <td class="text-center">
+            @for (s of stars(r.note); track $index){<i class="ri-star-fill text-warning"></i>}
+            @for (s of stars(5 - r.note); track $index){<i class="ri-star-line text-muted"></i>}
+          </td>
+          <td class="text-muted" style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{r.commentaire}}</td>
+          <td class="text-muted">{{r.date}}</td>
+          <td class="text-center"><span class="badge" [class]="getStatusClass(r.statut)">{{r.statut | titlecase}}</span></td>
+          <td class="text-end"><a class="btn btn-light btn-sm me-1"><i class="ri-check-line text-success"></i></a><a class="btn btn-light btn-sm"><i class="ri-delete-bin-line text-danger"></i></a></td>
+        </tr>}
+      </tbody>
+    </table>
+  </div></div>
+</div></div></div>

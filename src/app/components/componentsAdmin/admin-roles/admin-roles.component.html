@@ -1,0 +1,32 @@
+<app-breadcrumbs title="Rôles & Permissions" [breadcrumbItems]="breadCrumbItems"></app-breadcrumbs>
+<div class="row">
+  <div class="col-12 mb-3">
+    <div class="search-box" style="max-width:320px;"><input type="text" class="form-control search" [(ngModel)]="searchTerm" placeholder="Rechercher rôle..."><i class="ri-search-line search-icon"></i></div>
+  </div>
+  @for (role of filtered; track role.id) {
+  <div class="col-xl-4 col-md-6 mb-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-header border-0 d-flex align-items-center gap-3">
+        <span class="avatar-title rounded-circle bg-primary-subtle text-primary fs-4"><i class="ri-shield-keyhole-line"></i></span>
+        <div>
+          <h5 class="mb-0 fw-bold">{{role.nom}}</h5>
+          <small class="text-muted">{{role.nbUsers}} utilisateurs</small>
+        </div>
+      </div>
+      <div class="card-body pt-2">
+        <p class="text-muted fs-13 mb-3">{{role.description}}</p>
+        <h6 class="text-uppercase fs-11 text-muted mb-2">Permissions</h6>
+        <div class="d-flex flex-wrap gap-2">
+          @for (perm of allPermissions; track perm) {
+          <div class="form-check form-switch d-flex align-items-center gap-2">
+            <input class="form-check-input" type="checkbox" [id]="'perm-' + role.id + '-' + perm" [checked]="hasPermission(role, perm)" (change)="togglePermission(role, perm)">
+            <label class="form-check-label fs-12" [for]="'perm-' + role.id + '-' + perm">{{perm}}</label>
+          </div>}
+        </div>
+      </div>
+      <div class="card-footer border-0 d-flex justify-content-end gap-2">
+        <button class="btn btn-primary btn-sm"><i class="ri-save-line me-1"></i> Sauvegarder</button>
+      </div>
+    </div>
+  </div>}
+</div>

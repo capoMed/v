@@ -1,0 +1,88 @@
+<app-breadcrumbs title="Dashboard Annonceur" [breadcrumbItems]="breadCrumbItems"></app-breadcrumbs>
+
+<div class="row">
+    <div class="col-xl-3 col-md-6" *ngFor="let stat of statData">
+        <div class="card card-animate border-0 shadow-sm glass-card">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1 overflow-hidden">
+                        <p class="text-uppercase fw-medium text-muted text-truncate mb-0">{{stat.title}}</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-end justify-content-between mt-4">
+                    <div>
+                        <h4 class="fs-22 fw-semibold ff-secondary mb-4"><span [countUp]="stat.value" [options]="{}">0</span></h4>
+                        <a href="javascript:void(0);" class="text-decoration-underline text-{{stat.color}}">Voir plus</a>
+                    </div>
+                    <div class="avatar-sm flex-shrink-0">
+                        <span class="avatar-title bg-{{stat.color}}-subtle rounded fs-3">
+                            <i [class]="stat.icon + ' text-' + stat.color"></i>
+                        </span>
+                    </div>
+                </div>
+            </div><!-- end card body -->
+        </div><!-- end card -->
+    </div><!-- end col -->
+</div>
+
+<div class="row mt-4">
+    <div class="col-xl-8">
+        <div class="card glass-card border-0 shadow-sm">
+            <div class="card-header border-0 bg-transparent">
+                <h4 class="card-title mb-0">Performance des Annonces</h4>
+            </div>
+            <div class="card-body">
+                <!-- Simple placeholder for a chart or table -->
+                <div class="alert alert-info border-0 bg-info-subtle">
+                    <i class="ri-information-line me-2"></i> Bienvenue Annonceur ! Ici vous pourrez voir l'évolution de vos deals.
+                </div>
+                <div class="py-5 text-center">
+                    <i class="ri-bar-chart-fill display-1 text-primary opacity-25"></i>
+                    <p class="text-muted mt-3">Les graphiques détaillés seront bientôt disponibles.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-4">
+        <div class="card glass-card border-0 shadow-sm bg-primary text-white overflow-hidden">
+            <div class="card-body p-4">
+                <h5 class="text-white">Nouvelle Promotion ?</h5>
+                <p class="text-white-50">Boostez vos ventes en créant un nouveau deal dès maintenant.</p>
+                <div class="mt-4">
+                    <button class="btn btn-light w-100" routerLink="/ecommerce/ads/add">Créer un Deal</button>
+                </div>
+                <i class="ri-rocket-line display-1 text-white opacity-10 position-absolute" style="bottom: -20px; right: -20px;"></i>
+            </div>
+        </div>
+        
+        <div class="card glass-card border-0 shadow-sm mt-4">
+            <div class="card-header border-0 bg-transparent">
+                <h4 class="card-title mb-0">Actions Rapides</h4>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush border-0">
+                    <li class="list-group-item bg-transparent border-0 px-0 d-flex align-items-center" routerLink="/ecommerce/ads/add" style="cursor: pointer;">
+                        <div class="avatar-xs flex-shrink-0 me-3">
+                            <div class="avatar-title bg-success-subtle text-success rounded-circle">
+                                <i class="ri-add-line"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h6 class="mb-0">Ajouter une annonce</h6>
+                        </div>
+                    </li>
+                    <li class="list-group-item bg-transparent border-0 px-0 d-flex align-items-center" routerLink="/pages/profile-setting" style="cursor: pointer;">
+                        <div class="avatar-xs flex-shrink-0 me-3">
+                            <div class="avatar-title bg-info-subtle text-info rounded-circle">
+                                <i class="ri-settings-3-line"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h6 class="mb-0">Paramètres du profil</h6>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,29 @@
+<app-breadcrumbs title="Gestion des Deals" [breadcrumbItems]="breadCrumbItems"></app-breadcrumbs>
+<div class="row"><div class="col-12"><div class="card shadow-sm border-0">
+  <div class="card-header border-0 d-flex flex-wrap gap-2 align-items-center justify-content-between">
+    <div class="d-flex flex-wrap gap-2">
+      <div class="search-box" style="min-width:220px;"><input type="text" class="form-control search" [(ngModel)]="searchTerm" placeholder="Rechercher deal..."><i class="ri-search-line search-icon"></i></div>
+      <select class="form-select" style="width:160px;" [(ngModel)]="statusFilter"><option value="all">Tous</option><option value="active">Actif</option><option value="inactive">Inactif</option></select>
+    </div>
+    <button class="btn btn-success btn-sm"><i class="ri-add-line me-1"></i> Ajouter deal</button>
+  </div>
+  <div class="card-body pt-0"><div class="table-responsive">
+    <table class="table table-hover table-centered align-middle mb-0">
+      <thead class="bg-light text-muted"><tr><th>#</th><th>Titre</th><th>Annonceur</th><th>Prix</th><th>Réduction</th><th>Expiration</th><th class="text-center">Actif</th><th class="text-center">Boosté</th><th class="text-end">Actions</th></tr></thead>
+      <tbody>
+        @for (d of filtered; track d.id) {
+        <tr>
+          <td class="text-muted fw-semibold">{{d.id}}</td>
+          <td><span class="fw-medium">{{d.titre}}</span></td>
+          <td class="text-muted">{{d.annonceur}}</td>
+          <td class="fw-semibold">{{d.prix}} DT</td>
+          <td><span class="badge bg-danger text-white">-{{d.reduction}}%</span></td>
+          <td class="text-muted">{{d.dateExpiration}}</td>
+          <td class="text-center"><div class="form-check form-switch d-inline-flex"><input class="form-check-input" type="checkbox" [checked]="d.active" (change)="toggleActive(d)"></div></td>
+          <td class="text-center"><span class="badge" [class.bg-warning]="d.boosted" [class.bg-light]="!d.boosted" [class.text-dark]="!d.boosted"><i class="ri-rocket-line me-1"></i>{{d.boosted ? 'Boosté' : 'Normal'}}</span></td>
+          <td class="text-end"><div class="dropdown"><button class="btn btn-light btn-sm dropdown-toggle" data-bs-toggle="dropdown"><i class="ri-more-2-fill"></i></button><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item"><i class="ri-eye-line me-2 text-info"></i> Voir</a></li><li><a class="dropdown-item" (click)="toggleBoost(d)"><i class="ri-rocket-line me-2 text-warning"></i> {{d.boosted ? 'Retirer boost' : 'Booster'}}</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item text-danger" (click)="delete(d.id)"><i class="ri-delete-bin-line me-2"></i> Supprimer</a></li></ul></div></td>
+        </tr>}
+      </tbody>
+    </table>
+  </div></div>
+</div></div></div>

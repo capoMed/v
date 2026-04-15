@@ -1,0 +1,53 @@
+<app-breadcrumbs [title]="type === 'ads' ? 'Toutes les Annonces' : 'Tous les Deals'" [breadcrumbItems]="breadCrumbItems"></app-breadcrumbs>
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card glass-card border-0 shadow-sm mb-4">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-lg-4">
+                        <div class="search-box">
+                            <input type="text" class="form-control border-0 bg-light" placeholder="Chercher par nom, catégorie...">
+                            <i class="ri-search-line search-icon"></i>
+                        </div>
+                    </div>
+                    <div class="col-lg-auto ms-auto">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="text-muted">Trier par:</span>
+                            <select class="form-select w-auto border-0 bg-light">
+                                <option>Plus récent</option>
+                                <option>Prix: Croissant</option>
+                                <option>Prix: Décroissant</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xl-4 col-sm-6" *ngFor="let item of items">
+                <div class="card explore-box card-animate border-0 shadow-sm glass-card">
+                    <div class="explore-img position-relative">
+                        <img [src]="item.image" alt="" class="card-img-top explore-img-h">
+                        <div class="explore-overlay"></div>
+                        <div class="position-absolute top-0 start-0 m-3">
+                            <span class="badge bg-primary rounded-pill px-3">{{type === 'ads' ? 'Annonce' : 'Deal'}}</span>
+                        </div>
+                        <div class="position-absolute bottom-0 end-0 m-3">
+                            <button class="btn btn-icon btn-white btn-sm rounded-circle"><i class="ri-heart-line text-danger"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="mb-1"><a href="javascript:void(0);" class="text-body">{{item.title}}</a></h5>
+                        <p class="text-muted"><i class="ri-map-pin-line me-1"></i> {{item.location}}</p>
+                        <div class="d-flex align-items-center justify-content-between mt-3">
+                            <h4 class="text-primary fw-bold mb-0">{{item.price}}</h4>
+                            <button class="btn btn-soft-primary btn-sm">Voir Détails</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

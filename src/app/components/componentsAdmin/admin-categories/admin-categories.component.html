@@ -1,0 +1,27 @@
+<app-breadcrumbs title="Gestion des Catégories" [breadcrumbItems]="breadCrumbItems"></app-breadcrumbs>
+<div class="row"><div class="col-12"><div class="card shadow-sm border-0">
+  <div class="card-header border-0 d-flex flex-wrap gap-2 align-items-center justify-content-between">
+    <div class="d-flex flex-wrap gap-2">
+      <div class="search-box" style="min-width:220px;"><input type="text" class="form-control search" [(ngModel)]="searchTerm" placeholder="Rechercher catégorie..."><i class="ri-search-line search-icon"></i></div>
+      <select class="form-select" style="width:160px;" [(ngModel)]="statusFilter"><option value="all">Tous</option><option value="active">Actif</option><option value="inactive">Inactif</option></select>
+    </div>
+    <button class="btn btn-success btn-sm"><i class="ri-add-line me-1"></i> Ajouter catégorie</button>
+  </div>
+  <div class="card-body pt-0"><div class="table-responsive">
+    <table class="table table-hover table-centered align-middle mb-0">
+      <thead class="bg-light text-muted"><tr><th>#</th><th>Icône</th><th>Titre</th><th>Parent</th><th class="text-center">Nb Annonces</th><th class="text-center">Actif</th><th class="text-end">Actions</th></tr></thead>
+      <tbody>
+        @for (cat of filtered; track cat.id) {
+        <tr>
+          <td class="text-muted fw-semibold">{{cat.id}}</td>
+          <td><span class="avatar-title rounded bg-primary-subtle text-primary p-2"><i [class]="cat.image + ' fs-5'"></i></span></td>
+          <td><span class="fw-medium">{{cat.titre}}</span></td>
+          <td><span class="badge bg-light text-muted">{{cat.parent}}</span></td>
+          <td class="text-center fw-semibold">{{cat.nbAnnonces}}</td>
+          <td class="text-center"><div class="form-check form-switch d-inline-flex"><input class="form-check-input" type="checkbox" [checked]="cat.active" (change)="toggleActive(cat)"></div></td>
+          <td class="text-end"><div class="dropdown"><button class="btn btn-light btn-sm dropdown-toggle" data-bs-toggle="dropdown"><i class="ri-more-2-fill"></i></button><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item"><i class="ri-pencil-line me-2 text-warning"></i> Modifier</a></li><li><a class="dropdown-item text-danger" (click)="delete(cat.id)"><i class="ri-delete-bin-line me-2"></i> Supprimer</a></li></ul></div></td>
+        </tr>}
+      </tbody>
+    </table>
+  </div></div>
+</div></div></div>

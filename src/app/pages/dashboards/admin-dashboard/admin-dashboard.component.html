@@ -1,0 +1,155 @@
+<!-- Start Breadcrumbs -->
+<app-breadcrumbs title="ACCUEIL STAT" [breadcrumbItems]="breadCrumbItems"></app-breadcrumbs>
+<!-- End Breadcrumbs -->
+
+<div class="row">
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card glass-card border-0 shadow-sm h-100 overflow-hidden" style="background: linear-gradient(145deg, rgba(var(--vz-primary-rgb), 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="avatar-sm flex-shrink-0">
+                        <span class="avatar-title bg-primary-subtle text-primary rounded-circle fs-3 shadow-sm">
+                            <i class="ri-eye-line"></i>
+                        </span>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <p class="text-uppercase fw-semibold fs-12 text-muted mb-1">Total Vues Globales</p>
+                        <h4 class="mb-0"><span [countUp]="totalViews" class="counter-value" [options]="option"></span></h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card glass-card border-0 shadow-sm h-100 overflow-hidden" style="background: linear-gradient(145deg, rgba(var(--vz-success-rgb), 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="avatar-sm flex-shrink-0">
+                        <span class="avatar-title bg-success-subtle text-success rounded-circle fs-3 shadow-sm">
+                            <i class="ri-shopping-cart-2-line"></i>
+                        </span>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <p class="text-uppercase fw-semibold fs-12 text-muted mb-1">Nombre d'Achats</p>
+                        <h4 class="mb-0"><span [countUp]="totalPurchases" class="counter-value" [options]="option"></span></h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card glass-card border-0 shadow-sm h-100 overflow-hidden" style="background: linear-gradient(145deg, rgba(var(--vz-warning-rgb), 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="avatar-sm flex-shrink-0">
+                        <span class="avatar-title bg-warning-subtle text-warning rounded-circle fs-3 shadow-sm">
+                            <i class="ri-advertisement-line"></i>
+                        </span>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <p class="text-uppercase fw-semibold fs-12 text-muted mb-1">Total Ads en Ligne</p>
+                        <h4 class="mb-0"><span [countUp]="totalAds" class="counter-value" [options]="option"></span></h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card glass-card border-0 shadow-sm h-100 overflow-hidden" style="background: linear-gradient(145deg, rgba(var(--vz-info-rgb), 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="avatar-sm flex-shrink-0">
+                        <span class="avatar-title bg-info-subtle text-info rounded-circle fs-3 shadow-sm">
+                            <i class="ri-hand-coin-line"></i>
+                        </span>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <p class="text-uppercase fw-semibold fs-12 text-muted mb-1">Total Deals Actifs</p>
+                        <h4 class="mb-0"><span [countUp]="totalDeals" class="counter-value" [options]="option"></span></h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-xl-6">
+        <div class="card glass-card border-0 shadow-sm mb-4">
+            <div class="card-header align-items-center d-flex backdrop-blur border-0">
+                <h4 class="card-title mb-0 flex-grow-1">Dernières Annonces (Last Ads)</h4>
+                <div class="flex-shrink-0">
+                    <button type="button" class="btn btn-soft-primary btn-sm">Voir tout</button>
+                </div>
+            </div>
+            <div class="card-body pt-0">
+                <div class="table-responsive table-card">
+                    <table class="table table-borderless table-centered align-middle table-nowrap mb-0">
+                        <thead class="text-muted bg-light-subtle">
+                            <tr>
+                                <th>Annonce</th>
+                                <th>Utilisateur</th>
+                                <th>Date</th>
+                                <th class="text-end">Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for(ad of lastAds; track ad.title) {
+                            <tr>
+                                <td>
+                                    <h5 class="fs-14 mb-0"><a href="javascript:void(0);" class="text-body fw-medium">{{ad.title}}</a></h5>
+                                </td>
+                                <td>{{ad.user}}</td>
+                                <td>{{ad.date}}</td>
+                                <td class="text-end">
+                                    <span class="badge" [class.bg-success-subtle]="ad.status === 'Actif'" [class.text-success]="ad.status === 'Actif'" [class.bg-warning-subtle]="ad.status === 'En Attente'" [class.text-warning]="ad.status === 'En Attente'">{{ad.status}}</span>
+                                </td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-6">
+        <div class="card glass-card border-0 shadow-sm mb-4">
+            <div class="card-header align-items-center d-flex backdrop-blur border-0">
+                <h4 class="card-title mb-0 flex-grow-1">Meilleures Annonces (Best Annonces)</h4>
+                <div class="flex-shrink-0">
+                    <button type="button" class="btn btn-soft-primary btn-sm">Voir tout</button>
+                </div>
+            </div>
+            <div class="card-body pt-0">
+                <div class="table-responsive table-card">
+                    <table class="table table-borderless table-centered align-middle table-nowrap mb-0">
+                        <thead class="text-muted bg-light-subtle">
+                            <tr>
+                                <th>Annonce</th>
+                                <th>Vues</th>
+                                <th>Likes</th>
+                                <th class="text-end">Conversion</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for(best of bestAnnonces; track best.title) {
+                            <tr>
+                                <td>
+                                    <h5 class="fs-14 mb-0"><a href="javascript:void(0);" class="text-body fw-medium">{{best.title}}</a></h5>
+                                </td>
+                                <td>{{best.views | number}}</td>
+                                <td><i class="ri-heart-fill text-danger me-1 align-bottom"></i>{{best.likes | number}}</td>
+                                <td class="text-end text-success fw-semibold">{{best.conversions}}</td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

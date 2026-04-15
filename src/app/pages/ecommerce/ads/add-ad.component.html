@@ -1,0 +1,92 @@
+<app-breadcrumbs title="Ajouter une Annonce" [breadcrumbItems]="breadCrumbItems"></app-breadcrumbs>
+
+<div class="row">
+    <div class="col-lg-8">
+        <form [formGroup]="adForm" (ngSubmit)="onSubmit()">
+            <div class="card glass-card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label" for="ad-title">Titre de l'annonce</label>
+                        <input type="text" class="form-control" id="ad-title" placeholder="Ex: iPhone 15 Pro Max" formControlName="title" [ngClass]="{'is-invalid': submit && form['title'].errors}">
+                        <div *ngIf="submit && form['title'].errors" class="invalid-feedback">
+                            Le titre est requis.
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" for="category">Catégorie</label>
+                            <select class="form-control" id="category" formControlName="category" [ngClass]="{'is-invalid': submit && form['category'].errors}">
+                                <option value="">Choisir une catégorie</option>
+                                <option value="High-Tech">High-Tech</option>
+                                <option value="Immobilier">Immobilier</option>
+                                <option value="Véhicules">Véhicules</option>
+                                <option value="Maison">Maison</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" for="price">Prix (DT)</label>
+                            <input type="number" class="form-control" id="price" placeholder="0.00" formControlName="price" [ngClass]="{'is-invalid': submit && form['price'].errors}">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="description">Description</label>
+                        <textarea class="form-control" id="description" rows="5" placeholder="Décrivez votre produit..." formControlName="description" [ngClass]="{'is-invalid': submit && form['description'].errors}"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Images de l'annonce</label>
+                        <div class="dropzone-area border-dashed rounded text-center p-4">
+                            <i class="ri-image-add-line fs-24 text-muted"></i>
+                            <p class="mb-0">Ajouter des photos (Max 5)</p>
+                            <button type="button" class="btn btn-sm btn-light mt-2">Parcourir</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-end mb-4">
+                <button type="button" class="btn btn-light me-2">Annuler</button>
+                <button type="submit" class="btn btn-success">Publier l'Annonce</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card glass-card border-0 shadow-sm bg-primary text-white overflow-hidden">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="flex-shrink-0 avatar-sm">
+                        <div class="avatar-title bg-white-subtle text-white rounded-circle fs-2">
+                            <i class="ri-coin-line"></i>
+                        </div>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h5 class="text-white mb-0">Solde de Coins</h5>
+                        <h3 class="text-white fw-bold mb-0">{{coinBalance}} Jetons</h3>
+                    </div>
+                </div>
+                <div class="alert bg-white-subtle border-0 mb-0">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <span class="text-white-50">Coût de publication :</span>
+                        <span class="fw-bold">-{{adCost}} Coins</span>
+                    </div>
+                </div>
+                <button class="btn btn-light btn-sm w-100 mt-4">Acheter plus de jetons</button>
+                <i class="ri-flashlight-line display-1 text-white opacity-10 position-absolute" style="bottom: -20px; right: -20px;"></i>
+            </div>
+        </div>
+
+        <div class="card glass-card border-0 shadow-sm mt-4 text-center">
+            <div class="card-body p-4">
+                <div class="p-3 bg-light rounded-circle avatar-md mx-auto mb-3">
+                    <i class="ri-vip-diamond-line fs-24 text-primary"></i>
+                </div>
+                <h5>Option Premium</h5>
+                <p class="text-muted small">Boostez la visibilité de votre annonce pendant 7 jours pour seulement 50 Coins.</p>
+                <button class="btn btn-soft-primary btn-sm w-100">Activer le Boost</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,19 @@
+<app-breadcrumbs title="Intégration Mode Paiement" [breadcrumbItems]="breadCrumbItems"></app-breadcrumbs>
+<div class="row">
+  @for (p of payments; track p.id) {
+  <div class="col-xl-4 col-md-6 mb-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body d-flex align-items-center gap-3">
+        <div class="avatar-md flex-shrink-0"><span class="avatar-title rounded-circle bg-primary-subtle text-primary fs-3"><i [class]="p.icon"></i></span></div>
+        <div class="flex-grow-1">
+          <h5 class="fw-bold mb-1">{{p.methode}}</h5>
+          <p class="text-muted fs-13 mb-1">Fournisseur: <strong>{{p.fournisseur}}</strong></p>
+          <p class="text-muted fs-12 mb-0">Frais: {{p.frais}}</p>
+        </div>
+        <div class="flex-shrink-0">
+          <div class="form-check form-switch"><input class="form-check-input fs-5" type="checkbox" [checked]="p.active" (change)="toggleActive(p)"></div>
+        </div>
+      </div>
+    </div>
+  </div>}
+</div>

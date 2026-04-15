@@ -1,0 +1,11 @@
+/* Wishlist Styles */
+.glass-card {
+    background: rgba(255, 255, 255, 0.7) !important;
+    backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+.explore-img-h {
+    height: 180px;
+    object-fit: cover;
+}

@@ -1,0 +1,25 @@
+<app-breadcrumbs title="Gestion Premium" [breadcrumbItems]="breadCrumbItems"></app-breadcrumbs>
+<div class="row"><div class="col-12"><div class="card shadow-sm border-0">
+  <div class="card-header border-0 d-flex flex-wrap gap-2">
+    <div class="search-box" style="min-width:220px;"><input type="text" class="form-control search" [(ngModel)]="searchTerm" placeholder="Rechercher utilisateur..."><i class="ri-search-line search-icon"></i></div>
+    <select class="form-select" style="width:180px;" [(ngModel)]="planFilter"><option value="all">Tous les plans</option><option value="Premium">Premium</option><option value="PRO">PRO</option></select>
+  </div>
+  <div class="card-body pt-0"><div class="table-responsive">
+    <table class="table table-hover table-centered align-middle mb-0">
+      <thead class="bg-light text-muted"><tr><th>#</th><th>Utilisateur</th><th>Email</th><th>Plan</th><th>Début</th><th>Fin</th><th class="text-center">Actif</th><th class="text-end">Actions</th></tr></thead>
+      <tbody>
+        @for (a of filtered; track a.id) {
+        <tr>
+          <td class="text-muted fw-semibold">{{a.id}}</td>
+          <td><span class="fw-medium">{{a.utilisateur}}</span></td>
+          <td class="text-muted">{{a.email}}</td>
+          <td><span class="badge" [class.bg-warning]="a.plan==='PRO'" [class.text-dark]="a.plan==='PRO'" [class.bg-primary]="a.plan==='Premium'" [class.text-white]="a.plan==='Premium'"><i class="ri-vip-crown-line me-1"></i>{{a.plan}}</span></td>
+          <td class="text-muted">{{a.debut}}</td>
+          <td class="text-muted">{{a.fin}}</td>
+          <td class="text-center"><div class="form-check form-switch d-inline-flex"><input class="form-check-input" type="checkbox" [checked]="a.active" (change)="toggleActive(a)"></div></td>
+          <td class="text-end"><a class="btn btn-light btn-sm"><i class="ri-eye-line"></i></a></td>
+        </tr>}
+      </tbody>
+    </table>
+  </div></div>
+</div></div></div>

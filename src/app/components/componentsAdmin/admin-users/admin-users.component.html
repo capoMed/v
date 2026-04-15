@@ -1,0 +1,109 @@
+<app-breadcrumbs title="Gestion des Utilisateurs" [breadcrumbItems]="breadCrumbItems"></app-breadcrumbs>
+
+<div class="row">
+  <div class="col-12">
+    <div class="card shadow-sm border-0">
+      <!-- Filters -->
+      <div class="card-header border-0 d-flex flex-wrap gap-2 align-items-center justify-content-between">
+        <div class="d-flex flex-wrap gap-2">
+          <div class="search-box" style="min-width:220px;">
+            <input type="text" class="form-control search" [(ngModel)]="searchTerm"
+              placeholder="Rechercher (nom, email)...">
+            <i class="ri-search-line search-icon"></i>
+          </div>
+          <select class="form-select" style="width:160px;" [(ngModel)]="statusFilter">
+            <option value="all">Tous les statuts</option>
+            <option value="active">Actif</option>
+            <option value="inactive">Inactif</option>
+          </select>
+          <select class="form-select" style="width:160px;" [(ngModel)]="roleFilter">
+            <option value="all">Tous les rôles</option>
+            <option value="annonceur">Annonceur</option>
+            <option value="visiteur">Visiteur</option>
+          </select>
+        </div>
+        <button class="btn btn-success btn-sm">
+          <i class="ri-add-line me-1"></i> Ajouter utilisateur
+        </button>
+      </div>
+
+      <!-- Table -->
+      <div class="card-body pt-0">
+        <div class="table-responsive">
+          <table class="table table-hover table-centered align-middle table-nowrap mb-0">
+            <thead class="bg-light text-muted">
+              <tr>
+                <th>#</th>
+                <th>Nom</th>
+                <th>Email</th>
+                <th>Rôle</th>
+                <th>Date Inscription</th>
+                <th class="text-center">Actif</th>
+                <th class="text-center">Premium</th>
+                <th class="text-center">PRO</th>
+                <th class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (user of filtered; track user.id) {
+              <tr>
+                <td class="text-muted fw-semibold">{{user.id}}</td>
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="avatar-xs">
+                      <span class="avatar-title rounded-circle bg-primary-subtle text-primary fw-bold">
+                        {{user.nom[0]}}
+                      </span>
+                    </div>
+                    <span class="fw-medium">{{user.nom}}</span>
+                  </div>
+                </td>
+                <td class="text-muted">{{user.email}}</td>
+                <td>
+                  <span class="badge"
+                    [class.bg-success-subtle]="user.role==='annonceur'" [class.text-success]="user.role==='annonceur'"
+                    [class.bg-info-subtle]="user.role==='visiteur'" [class.text-info]="user.role==='visiteur'">
+                    {{user.role | titlecase}}
+                  </span>
+                </td>
+                <td class="text-muted">{{user.date}}</td>
+                <td class="text-center">
+                  <div class="form-check form-switch d-inline-flex">
+                    <input class="form-check-input" type="checkbox" [checked]="user.active" (change)="toggleActive(user)">
+                  </div>
+                </td>
+                <td class="text-center">
+                  <div class="form-check form-switch d-inline-flex">
+                    <input class="form-check-input" type="checkbox" [checked]="user.premium" (change)="togglePremium(user)">
+                  </div>
+                </td>
+                <td class="text-center">
+                  <div class="form-check form-switch d-inline-flex">
+                    <input class="form-check-input" type="checkbox" [checked]="user.pro" (change)="togglePro(user)">
+                  </div>
+                </td>
+                <td class="text-end">
+                  <div class="dropdown">
+                    <button class="btn btn-light btn-sm dropdown-toggle" data-bs-toggle="dropdown">
+                      <i class="ri-more-2-fill"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                      <li><a class="dropdown-item"><i class="ri-eye-line me-2 text-info"></i> Voir</a></li>
+                      <li><a class="dropdown-item"><i class="ri-pencil-line me-2 text-warning"></i> Modifier</a></li>
+                      <li><hr class="dropdown-divider"></li>
+                      <li><a class="dropdown-item text-danger" (click)="deleteUser(user.id)"><i class="ri-delete-bin-line me-2"></i> Supprimer</a></li>
+                    </ul>
+                  </div>
+                </td>
+              </tr>
+              }
+              @if (filtered.length === 0) {
+              <tr><td colspan="9" class="text-center text-muted py-4">Aucun utilisateur trouvé.</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,73 @@
+<app-breadcrumbs [title]="activeTab === 'purchases' ? 'Mes Achats' : 'Mes Ventes'" [breadcrumbItems]="breadCrumbItems"></app-breadcrumbs>
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card glass-card border-0 shadow-sm">
+            <div class="card-header border-0 bg-transparent">
+                <ul class="nav nav-pills nav-custom nav-success mb-3" role="tablist">
+                    <li class="nav-item">
+                        <a class="nav-link cursor-pointer" [ngClass]="{'active': activeTab === 'purchases'}" (click)="changeTab('purchases')">
+                            Mes Achats
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link cursor-pointer" [ngClass]="{'active': activeTab === 'sales'}" (click)="changeTab('sales')">
+                            Mes Ventes (Commandes)
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-borderless table-centered align-middle table-nowrap mb-0">
+                        <thead class="text-muted table-light">
+                            <tr>
+                                <th scope="col">ID Commande</th>
+                                <th scope="col">{{activeTab === 'purchases' ? 'Produit' : 'Client'}}</th>
+                                <th scope="col">Date</th>
+                                <th scope="col">Montant</th>
+                                <th scope="col">Statut</th>
+                                <th scope="col">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Purchases Tab -->
+                            <ng-container *ngIf="activeTab === 'purchases'">
+                                <tr *ngFor="let order of purchases">
+                                    <td><a href="javascript:void(0);" class="fw-medium link-primary">{{order.id}}</a></td>
+                                    <td>{{order.item}}</td>
+                                    <td>{{order.date}}</td>
+                                    <td><span class="text-success">{{order.price}}</span></td>
+                                    <td>
+                                        <span class="badge" [ngClass]="{'bg-success-subtle text-success': order.status == 'Livré', 'bg-warning-subtle text-warning': order.status == 'En transport'}">
+                                            {{order.status}}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-sm btn-soft-info" routerLink="/ecommerce/shipping">Suivre</button>
+                                    </td>
+                                </tr>
+                            </ng-container>
+
+                            <!-- Sales Tab -->
+                            <ng-container *ngIf="activeTab === 'sales'">
+                                <tr *ngFor="let sale of sales">
+                                    <td><a href="javascript:void(0);" class="fw-medium link-primary">{{sale.id}}</a></td>
+                                    <td>{{sale.client}}</td>
+                                    <td>{{sale.date}}</td>
+                                    <td><span class="text-success">{{sale.total}}</span></td>
+                                    <td>
+                                        <span class="badge bg-warning-subtle text-warning">{{sale.status}}</span>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-sm btn-soft-primary">Gérer</button>
+                                    </td>
+                                </tr>
+                            </ng-container>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

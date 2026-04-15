@@ -1,0 +1,8 @@
+1. Angular Route-Reuse Bug (Fixed):
+When you clicked "Tous les Deals" while already on "Toutes les Annonces", the URL changed to `/ecommerce/deals` but the page did not visually change. This is because both links point to `MarketplaceListComponent`. Angular optimizes this by reusing the component and NOT re-running `ngOnInit()`. I have updated `MarketplaceListComponent` to listen to Route changes and update the view dynamically.
+
+2. Ghost `ng serve` Process (Action Required):
+Your screenshot shows the "PRODUCTS" page even though you clicked "Toutes les Annonces". This is because your browser is currently being served STALE code from a background `ng serve` process that was started a long time ago. 
+When you tried to run `ng serve` recently, you received the error "Port 4200 is already in use", which confirms the old server is still running and blocking our new code from taking effect.
+
+Please kill the background process or restart your editor/computer, and run `npm start` again.
